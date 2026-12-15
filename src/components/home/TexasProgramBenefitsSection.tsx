@@ -100,12 +100,12 @@ function BenefitCard({
             "group relative flex cursor-pointer items-center justify-center outline-none transition-[transform,background-color,border-color,box-shadow] duration-500 ease-premium will-change-transform motion-reduce:transition-none",
             isCircle
               ? cn(
-                  "h-[272px] w-[272px] rounded-full border p-6 sm:h-[284px] sm:w-[284px] lg:h-[274px] lg:w-[274px] xl:h-[304px] xl:w-[304px] xl:p-7",
+                  "h-[220px] w-[220px] rounded-full border p-5 sm:h-[230px] sm:w-[230px] lg:h-[224px] lg:w-[224px] xl:h-[246px] xl:w-[246px] xl:p-6",
                   active
                     ? "border-primary bg-primary shadow-[var(--shadow-card-hover)]"
                     : "border-border/80 bg-card shadow-[var(--shadow-card)]"
                 )
-              : "h-[290px] w-[290px] sm:h-[300px] sm:w-[300px] lg:h-[296px] lg:w-[296px] xl:h-[330px] xl:w-[330px]"
+              : "h-[240px] w-[240px] sm:h-[248px] sm:w-[248px] lg:h-[244px] lg:w-[244px] xl:h-[264px] xl:w-[264px]"
           )}
           onPointerEnter={(event) => {
             if (event.pointerType === "mouse") {
@@ -157,7 +157,7 @@ function BenefitCard({
           ) : (
             <div
               className={cn(
-                "pointer-events-none absolute h-[232px] w-[232px] rotate-45 overflow-hidden rounded-[44px] border transition-[background-color,border-color,box-shadow] duration-500 ease-premium sm:h-[242px] sm:w-[242px] sm:rounded-[46px] lg:h-[238px] lg:w-[238px] lg:rounded-[46px] xl:h-[266px] xl:w-[266px] xl:rounded-[52px]",
+                "pointer-events-none absolute h-[190px] w-[190px] rotate-45 overflow-hidden rounded-[36px] border transition-[background-color,border-color,box-shadow] duration-500 ease-premium sm:h-[198px] sm:w-[198px] sm:rounded-[38px] lg:h-[194px] lg:w-[194px] lg:rounded-[38px] xl:h-[214px] xl:w-[214px] xl:rounded-[42px]",
                 active
                   ? "border-primary bg-primary shadow-[var(--shadow-card-hover)]"
                   : "border-border/80 bg-card shadow-[var(--shadow-card)]"

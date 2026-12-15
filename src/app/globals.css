@@ -698,6 +698,35 @@ h3 {
   animation: condition-card-out 1.35s var(--ease-premium) forwards;
 }
 
+.condition-random-slot.condition-card-out::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  z-index: 0;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 30% 30%, rgb(71 179 45 / 55%), transparent 32%),
+    radial-gradient(circle at 70% 65%, rgb(0 107 114 / 35%), transparent 38%);
+  filter: blur(10px);
+  pointer-events: none;
+  animation: condition-blow-puff 1.35s var(--ease-premium) both;
+}
+
+@keyframes condition-blow-puff {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  38% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
 @keyframes condition-card-float {
   0% {
     transform: translate3d(-3px, -5px, 0) rotate(-0.8deg);

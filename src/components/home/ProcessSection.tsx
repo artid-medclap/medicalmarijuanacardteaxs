@@ -12,6 +12,7 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 const INNER_RING_RADIUS = 47.2;
 const OUTER_RING_RADIUS = 50.8;
 const RING_DASHARRAY = [30, 18, 22, 16, 28, 20] as const;
+const OUTER_RING_DASHARRAY = "55 25";
 
 function ringGapDotPositions(radius: number, count: number) {
   const circumference = 2 * Math.PI * radius;
@@ -52,11 +53,15 @@ function ProcessImageRing({
   dots = [],
   duration,
   reverse = false,
+  dashArray = RING_DASHARRAY.join(" "),
+  active,
 }: {
   radius: number;
   dots?: readonly { cx: number; cy: number }[];
   duration: string;
   reverse?: boolean;
+  dashArray?: string;
+  active: boolean;
 }) {
   return (
     <g>
@@ -67,15 +72,17 @@ function ProcessImageRing({
         to={reverse ? "0 50 50" : "360 50 50"}
         dur={duration}
         repeatCount="indefinite"
+        begin={active ? "0s" : "indefinite"}
+        restart={active ? "always" : "never"}
       />
       <circle
         cx="50"
         cy="50"
         r={radius}
         stroke="var(--color-accent)"
-        strokeWidth="1.35"
+        strokeWidth="0.75"
         strokeLinecap="round"
-        strokeDasharray={RING_DASHARRAY.join(" ")}
+        strokeDasharray={dashArray}
       />
       {dots.map((dot) => (
         <circle
@@ -103,6 +110,21 @@ function ProcessPortrait({
 }) {
   const rest = tiltFrom === "left" ? { x: 6, y: -10 } : { x: 6, y: 10 };
   const [tilt, setTilt] = useState(rest);
+  const [hovering, setHovering] = useState(false);
+  const ringRef = useRef<SVGSVGElement>(null);
+
+  useEffect(() => {
+    const svg = ringRef.current;
+    if (!svg) {
+      return;
+    }
+
+    if (hovering) {
+      svg.unpauseAnimations();
+    } else {
+      svg.pauseAnimations();
+    }
+  }, [hovering]);
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -114,8 +136,12 @@ function ProcessPortrait({
   return (
     <div
       className="process-portrait-stage mx-auto w-full max-w-[280px] sm:max-w-[320px]"
+      onPointerEnter={() => setHovering(true)}
       onPointerMove={handlePointerMove}
-      onPointerLeave={() => setTilt(rest)}
+      onPointerLeave={() => {
+        setHovering(false);
+        setTilt(rest);
+      }}
     >
       <div
         className="process-portrait relative aspect-square w-full overflow-visible"
@@ -134,6 +160,7 @@ function ProcessPortrait({
           />
         </div>
         <svg
+          ref={ringRef}
           viewBox="0 0 100 100"
           className="pointer-events-none absolute inset-0 z-[2] h-full w-full overflow-visible"
           fill="none"
@@ -143,16 +170,19 @@ function ProcessPortrait({
             radius={INNER_RING_RADIUS}
             dots={INNER_RING_DOTS}
             duration="18s"
+            active={hovering}
           />
           <ProcessImageRing
             radius={OUTER_RING_RADIUS}
             duration="24s"
             reverse
+            dashArray={OUTER_RING_DASHARRAY}
+            active={hovering}
           />
         </svg>
-        <span className="absolute -left-0.5 top-1/2 z-10 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-step text-sm font-bold text-foreground shadow-[var(--shadow-soft)] ring-2 ring-white">
+        {/* <span className="absolute -left-0.5 top-1/2 z-10 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-step text-sm font-bold text-foreground shadow-[var(--shadow-soft)] ring-2 ring-white">
           {step}
-        </span>
+        </span> */}
       </div>
     </div>
   );

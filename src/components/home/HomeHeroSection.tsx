@@ -38,10 +38,10 @@ export function HomeHeroSection() {
 
       <Container className="relative z-10">
         <div className="mx-auto max-w-4xl text-center">
-          <p className="animate-hero-in inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/80 px-3.5 py-1.5 text-body font-medium text-primary shadow-[var(--shadow-soft)] backdrop-blur-md">
+          {/* <p className="animate-hero-in inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/80 px-3.5 py-1.5 text-body font-medium text-primary shadow-[var(--shadow-soft)] backdrop-blur-md">
             <BadgeCheck className="h-4 w-4 text-accent" aria-hidden />
             Texas Compassionate Use Program
-          </p>
+          </p> */}
 
           <h1 className="animate-hero-in-delay-1 mx-auto mt-6 max-w-4xl text-[clamp(2.6rem,5.8vw,4.75rem)] font-bold leading-[1.08] tracking-tight text-foreground">
             Get a Texas{" "}

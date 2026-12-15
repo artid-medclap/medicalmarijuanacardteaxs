@@ -29,7 +29,7 @@ export const qualifyingConditions: QualifyingCondition[] = [
   { name: "Incurable neurodegenerative diseases", icon: Wind },
   { name: "Autism", icon: Brain },
   { name: "Chronic pain", icon: Flame },
-  { name: "Crohn''s disease", icon: Pill },
+  { name: "Crohn’s disease", icon: Pill },
   { name: "Post-traumatic stress disorder (PTSD)", icon: HeartPulse },
   { name: "Cancer", icon: Microscope },
   { name: "Terminal illness", icon: HeartHandshake },
