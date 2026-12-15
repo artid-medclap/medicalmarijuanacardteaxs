@@ -15,10 +15,10 @@ export function Navigation({ scrolled = true }: NavigationProps) {
             <Link
               href={item.href}
               className={cn(
-                "group relative inline-flex items-center whitespace-nowrap rounded-full px-3 py-2 text-[14px] font-medium leading-none transition-[color,background-color] duration-500 ease-premium 2xl:px-3 2xl:text-body",
+                "group relative inline-flex items-center whitespace-nowrap rounded-md px-2 py-2 text-[14px] font-medium leading-none transition-colors duration-300 ease-premium 2xl:px-2.5 2xl:text-body",
                 scrolled
-                  ? "text-white/85 hover:bg-white/10 hover:text-white"
-                  : "text-foreground/90 hover:bg-primary/8 hover:text-primary"
+                  ? "text-foreground hover:text-primary"
+                  : "text-foreground/90 hover:text-primary"
               )}
             >
               {item.shortLabel ? (
@@ -32,10 +32,7 @@ export function Navigation({ scrolled = true }: NavigationProps) {
                 item.label
               )}
               <span
-                className={cn(
-                  "absolute inset-x-3 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full transition-transform duration-300 ease-premium group-hover:scale-x-100",
-                  scrolled ? "bg-accent" : "bg-primary"
-                )}
+                className="absolute inset-x-1.5 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-primary transition-transform duration-300 ease-premium group-hover:scale-x-100"
                 aria-hidden
               />
             </Link>

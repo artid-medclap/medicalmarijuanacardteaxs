@@ -26,31 +26,22 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[padding] duration-700 ease-premium",
-        scrolled ? "py-2" : "py-3"
+        "fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-premium",
+        scrolled
+          ? "border-b border-border/60 bg-header/95 shadow-[var(--shadow-header)] backdrop-blur-md"
+          : "border-b border-border/40 bg-header"
       )}
     >
       <Container className="max-w-[1400px]">
         <div
           className={cn(
-            "relative flex items-center gap-3 overflow-hidden rounded-full border px-3 shadow-[var(--shadow-header)] backdrop-blur-xl transition-[height,background-color,border-color,box-shadow] duration-700 ease-premium sm:gap-4 sm:px-4",
-            scrolled
-              ? "h-[4.25rem] border-white/20 bg-primary/95 shadow-[0_16px_45px_-20px_rgb(0_107_114/65%)]"
-              : "h-[4.75rem] border-white/70 bg-white/78 shadow-[0_12px_36px_-20px_rgb(26_31_36/38%)]"
+            "flex items-center gap-3 sm:gap-4",
+            scrolled ? "h-[4.5rem]" : "h-[5rem] lg:h-[5.25rem]"
           )}
         >
-          <span
-            className={cn(
-              "pointer-events-none absolute inset-x-8 top-0 h-px transition-colors duration-700",
-              scrolled
-                ? "bg-gradient-to-r from-transparent via-white/35 to-transparent"
-                : "bg-gradient-to-r from-transparent via-primary/25 to-transparent"
-            )}
-            aria-hidden
-          />
           <Link
             href="#home"
-            className="relative z-10 flex h-11 w-[190px] shrink-0 items-center sm:h-12 sm:w-[220px] lg:w-[250px] xl:w-[270px]"
+            className="flex h-12 w-[200px] shrink-0 items-center sm:h-[3.25rem] sm:w-[230px] lg:w-[260px] xl:w-[280px]"
             aria-label={`${siteConfig.name} home`}
           >
             <Image
@@ -58,10 +49,7 @@ export function Header() {
               alt={siteConfig.name}
               width={280}
               height={64}
-              className={cn(
-                "h-full w-full object-contain object-left transition-[filter] duration-700",
-                scrolled && "brightness-0 invert"
-              )}
+              className="h-full w-full object-contain object-left"
               priority
             />
           </Link>
@@ -73,12 +61,7 @@ export function Header() {
           <div className="ms-auto flex shrink-0 items-center gap-2 xl:ms-0">
             <Link
               href="#apply"
-              className={cn(
-                "group relative z-10 inline-flex h-10 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[15px] font-semibold text-white shadow-[var(--shadow-soft)] transition-all duration-500 ease-premium hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-hover)] active:translate-y-0 xl:h-11 xl:px-5 xl:text-body",
-                scrolled
-                  ? "bg-accent hover:bg-[#3da028]"
-                  : "bg-primary hover:bg-primary-hover"
-              )}
+              className="group inline-flex h-10 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--radius-button)] bg-primary px-3.5 text-[15px] font-semibold text-white shadow-[var(--shadow-soft)] transition-all duration-300 ease-premium hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-[var(--shadow-card-hover)] active:translate-y-0 xl:h-11 xl:px-5 xl:text-body"
             >
               <span className="hidden sm:inline min-[1536px]:hidden">
                 Get  MMJ Card
@@ -89,7 +72,7 @@ export function Header() {
                 aria-hidden
               />
             </Link>
-            <MobileNavigation scrolled={scrolled} />
+            <MobileNavigation />
           </div>
         </div>
       </Container>

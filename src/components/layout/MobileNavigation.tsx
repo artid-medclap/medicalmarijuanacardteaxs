@@ -2,13 +2,12 @@
 
 import { Button } from "@/components/ui/Button";
 import { navigation } from "@/data/homepage";
-import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
-export function MobileNavigation({ scrolled = false }: { scrolled?: boolean }) {
+export function MobileNavigation() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -37,12 +36,7 @@ export function MobileNavigation({ scrolled = false }: { scrolled?: boolean }) {
       <div className="flex xl:hidden">
         <button
           type="button"
-          className={cn(
-            "inline-flex items-center justify-center rounded-full border p-2 transition-[color,border-color,background-color] duration-500",
-            scrolled
-              ? "border-white/25 bg-white/10 text-white"
-              : "border-primary/15 bg-primary/8 text-primary"
-          )}
+          className="inline-flex items-center justify-center rounded-[var(--radius-button)] border border-border p-2 text-primary"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
