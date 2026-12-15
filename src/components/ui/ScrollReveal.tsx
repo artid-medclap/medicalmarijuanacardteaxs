@@ -1,21 +1,31 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 type ScrollRevealProps = {
   children: ReactNode;
   className?: string;
   delay?: number;
+  startHidden?: boolean;
+  from?: "up" | "left" | "right";
 };
 
 export function ScrollReveal({
   children,
   className,
   delay = 0,
+  startHidden = true,
+  from = "up",
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [revealed, setRevealed] = useState(true);
+  const [revealed, setRevealed] = useState(!startHidden);
 
   useEffect(() => {
     const node = ref.current;
@@ -28,8 +38,8 @@ export function ScrollReveal({
     ).matches;
 
     if (prefersReducedMotion) {
-      setRevealed(true);
-      return;
+      const frame = window.requestAnimationFrame(() => setRevealed(true));
+      return () => window.cancelAnimationFrame(frame);
     }
 
     const viewportHeight =
@@ -68,12 +78,14 @@ export function ScrollReveal({
   return (
     <div
       ref={ref}
-      className={cn(
-        "opacity-100 transition-transform duration-700 ease-premium will-change-transform motion-reduce:translate-y-0 motion-reduce:transition-none",
-        revealed ? "translate-y-0" : "translate-y-5",
-        className
-      )}
-      style={{ transitionDelay: revealed ? `${delay}ms` : "0ms" }}
+      data-revealed={revealed}
+      data-from={from}
+      className={cn("scroll-reveal", className)}
+      style={
+        {
+          "--reveal-delay": revealed ? `${delay}ms` : "0ms",
+        } as CSSProperties
+      }
     >
       {children}
     </div>

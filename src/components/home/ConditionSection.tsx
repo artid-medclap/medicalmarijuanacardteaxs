@@ -1,78 +1,128 @@
+"use client";
+
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
   conditionsDisclaimer,
+  conditionsIntro,
+  multipleConditionsCopy,
+  multipleConditionsTitle,
   qualifyingConditions,
 } from "@/data/condition";
+import { cn } from "@/lib/utils";
+import { useState, type PointerEvent } from "react";
+
+const LEFT_COLUMN = qualifyingConditions.filter((_, index) => index % 2 === 0);
+const RIGHT_COLUMN = qualifyingConditions.filter((_, index) => index % 2 === 1);
+
+function OrbitCard({
+  name,
+  icon: Icon,
+}: {
+  name: string;
+  icon: (typeof qualifyingConditions)[number]["icon"];
+}) {
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width - 0.5;
+    const py = (event.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ x: py * -8, y: px * 12 });
+  };
+
+  return (
+    <article
+      className="condition-orbit-card"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={() => setTilt({ x: 0, y: 0 })}
+      style={{
+        transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+      }}
+    >
+      <span className="prep-check-icon">
+        <Icon className="h-5 w-5" aria-hidden />
+      </span>
+      <p className="min-w-0 text-sm font-semibold leading-snug text-foreground md:text-body">
+        {name}
+      </p>
+    </article>
+  );
+}
+
+function OrbitColumn({
+  items,
+  direction,
+}: {
+  items: typeof qualifyingConditions;
+  direction: "up" | "down";
+}) {
+  const loop = [...items, ...items];
+
+  return (
+    <div className={cn("condition-orbit-col", direction === "down" && "is-down")}>
+      <div className="condition-orbit-track">
+        {loop.map((condition, index) => (
+          <OrbitCard
+            key={`${condition.name}-${index}`}
+            name={condition.name}
+            icon={condition.icon}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function ConditionSection() {
   return (
-    <section id="conditions" className="py-16 md:py-24">
-      <Container>
-        <ScrollReveal>
-          <SectionHeading
-            title="Qualifying Conditions for a Medical Marijuana Card in Texas"
-            description={conditionsDisclaimer}
-          />
-        </ScrollReveal>
+    <section
+      id="conditions"
+      className="process-section-bg relative overflow-hidden py-14 md:py-20"
+    >
+      <div className="process-section-wash pointer-events-none absolute inset-0" aria-hidden />
+      <Container className="relative">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="text-left lg:col-span-6">
+            <ScrollReveal>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">
+                Who may qualify
+              </p>
+              <h2 className="mt-3 text-h2 font-bold tracking-tight text-foreground">
+                Qualifying conditions in Texas
+              </h2>
+              <p className="mt-3 text-body leading-relaxed text-muted">
+                {conditionsIntro}
+              </p>
+              <p className="mt-3 text-body leading-relaxed text-muted">
+                {conditionsDisclaimer}
+              </p>
+            </ScrollReveal>
 
-        <ul className="mt-11 grid auto-rows-fr grid-cols-2 items-stretch gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {qualifyingConditions.map((condition, index) => {
-            const Icon = condition.icon;
-            const isLast = index === qualifyingConditions.length - 1;
-
-            return (
-              <li
-                key={condition.name}
-                className={`flex min-h-[110px] ${isLast
-                    ? "col-span-2 sm:col-span-3 lg:col-span-4 lg:mx-auto lg:w-1/2"
-                    : ""
-                  }`}
-              >
-                <ScrollReveal
-                  delay={(index % 4) * 70}
-                  className="flex h-full w-full flex-1"
-                >
-                  <Card
-                    hover
-                    fill
-                    className={`min-h-[110px] w-full items-center justify-center text-center ${isLast ? "min-h-[110px]" : ""
-                      }`}
-                  >
-                    <span className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-full bg-success text-white transition-all duration-300 ease-premium group-hover:scale-110 group-hover:bg-primary group-hover:text-white">
-                      <Icon className="h-5 w-5" aria-hidden />
-                    </span>
-
-                    <p className="mt-3 text-body font-medium leading-snug text-foreground">
-                      {condition.name}
-                    </p>
-                  </Card>
-                </ScrollReveal>
-              </li>
-            );
-          })}
-        </ul>
-
-        <ScrollReveal delay={150}>
-          <Card hover className="mt-10 bg-surface text-center">
-            <h3 className="text-h3 font-semibold text-foreground">
-              Not Sure If You Qualify?
-            </h3>
-            <p className="mt-2 text-body text-muted">
-              Speak with a licensed Texas physician to review your condition and
-              treatment options.
-            </p>
-            <div className="mt-5 flex flex-wrap justify-center gap-3">
-              <Button href="#apply">Talk to a Physician</Button>
-              <Button href="#contact" variant="outline">
-                Contact Our Team
+            <ScrollReveal className="mt-6 border-t border-primary/15 pt-6" delay={120} startHidden>
+              <h3 className="text-h3 font-semibold text-primary">
+                {multipleConditionsTitle}
+              </h3>
+              <p className="mt-2.5 text-body leading-relaxed text-muted">
+                {multipleConditionsCopy}
+              </p>
+              <Button href="#apply" size="lg" className="prep-cta mt-6">
+                Talk to a Physician
               </Button>
+            </ScrollReveal>
+          </div>
+
+          <div className="lg:col-span-6">
+            <div
+              className="condition-orbit mx-auto max-w-2xl lg:max-w-none"
+              aria-label="Qualifying conditions"
+            >
+              <OrbitColumn items={LEFT_COLUMN} direction="up" />
+              <OrbitColumn items={RIGHT_COLUMN} direction="down" />
             </div>
-          </Card>
-        </ScrollReveal>
+          </div>
+        </div>
       </Container>
     </section>
   );

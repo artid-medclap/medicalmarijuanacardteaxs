@@ -1,13 +1,23 @@
 import type { LucideIcon } from "lucide-react";
 import {
   BadgeCheck,
+  BadgeDollarSign,
   CalendarCheck,
   ClipboardCheck,
+  ClipboardList,
+  FileText,
   Headphones,
   HeartPulse,
+  IdCard,
   Lock,
+  MapPin,
+  MonitorSmartphone,
+  Pill,
+  RefreshCw,
   ShieldCheck,
   Stethoscope,
+  Users,
+  Video,
   Wallet,
 } from "lucide-react";
 
@@ -46,6 +56,9 @@ export const navigation: NavItem[] = [
 export type TrustBadge = { title: string; icon: LucideIcon };
 
 export const trustBadges: TrustBadge[] = [
+  { title: "Online evaluation", icon: Video },
+  { title: "Texas-Registered Physician", icon: Stethoscope },
+  { title: "Secure Patient Portal", icon: Lock },
   { title: "Licensed MMJ Doctors", icon: Stethoscope },
   { title: "HIPAA-Compliant Platform", icon: ShieldCheck },
   { title: "Affordable Pricing", icon: Wallet },
@@ -64,27 +77,68 @@ export type ProcessStep = {
 export const processSteps: ProcessStep[] = [
   {
     step: 1,
-    title: "Book Your Appointment",
+    title: "Tell us about you",
     description:
-      "Submit our secure, HIPAA-compliant online form with your basic details, Texas ID, and medical history. Once completed, schedule your Texas medical marijuana evaluation online for $149.",
+      "Complete a short online form with your basic information, medical history, and current health concerns. Keep your Texas ID and any other medical documents ready.",
     image: "/images/process1.png",
-    imageAlt: "Patient completing the online medical marijuana application form",
+    imageAlt: "Patient completing a short online medical marijuana evaluation form",
   },
   {
     step: 2,
-    title: "Consult With a MMJ Licensed Physician",
+    title: "Meet with a physician",
     description:
-      "Meet online through a secure video or audio visit with a licensed Texas physician, who reviews your symptoms and decides whether medical cannabis suits your condition.",
+      "Connect with a Texas-licensed physician through a private online consultation. They will review your history and symptoms.",
     image: "/images/process2.png",
-    imageAlt: "Licensed Texas physician conducting a secure telehealth evaluation",
+    imageAlt: "Texas-licensed physician meeting a patient through a private online consultation",
   },
   {
     step: 3,
-    title: "Get Approved",
+    title: "Get your evaluation report",
     description:
-      "Once apporved by your doctor, you prescription will be added to Texas Compassionate Use Registry (CURT), allowing you to purchase low - THC cannabis with your ID at licensed dispensaries.",
+      "If you qualify, your physician will write a medical cannabis prescription and submit it to the Compassionate Use Registry of Texas (CURT).",
     image: "/images/process3.png",
-    imageAlt: "Patient receiving physician approval for Texas medical marijuana evaluation",
+    imageAlt: "Physician completing a Texas medical cannabis evaluation report",
+  },
+  {
+    step: 4,
+    title: "Visit a licensed dispensary",
+    description:
+      "Once you are registered, you can visit a licensed Texas dispensary to access your medical cannabis.",
+    image: "/images/hero_image.webp",
+    imageAlt: "Patient accessing medical cannabis at a licensed Texas dispensary",
+  },
+];
+
+export type PrepChecklistItem = {
+  title: string;
+  icon: LucideIcon;
+};
+
+export const prepChecklistItems: PrepChecklistItem[] = [
+  {
+    title:
+      "Valid photo ID (Texas driver's license, state ID or other accepted government-issued ID)",
+    icon: IdCard,
+  },
+  {
+    title: "Texas residency information and current address",
+    icon: MapPin,
+  },
+  {
+    title: "Medical records or diagnosis reports (if available)",
+    icon: FileText,
+  },
+  {
+    title: "List of current medications and treatments",
+    icon: Pill,
+  },
+  {
+    title: "Details about your symptoms and medical condition",
+    icon: ClipboardList,
+  },
+  {
+    title: "Parent or legal guardian information (for patients under 18)",
+    icon: Users,
   },
 ];
 
@@ -141,39 +195,39 @@ export type TrustReason = {
 
 export const whyChooseItems: TrustReason[] = [
   {
-    title: "Licensed Texas Physicians",
+    title: "24/7 Patient Support",
     description:
-      "Evaluations are performed by physicians licensed in Texas and familiar with state program requirements.",
-    icon: Stethoscope,
-  },
-  {
-    title: "Secure Telehealth Consultations",
-    description:
-      "Connect with your physician through secure video or audio visits from home.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Patient-Focused Support",
-    description:
-      "Our team is available to help with scheduling questions and general patient guidance.",
+      "Have questions about your evaluation or the next steps? Our support team is available around the clock to assist you.",
     icon: Headphones,
   },
   {
-    title: "Convenient Online Process",
+    title: "HIPAA-Compliant Telehealth",
     description:
-      "Apply, consult, and receive next steps through a streamlined digital experience.",
-    icon: ClipboardCheck,
+      "Discuss your health concerns through a private online evaluation, with safeguards designed to protect your personal health information.",
+    icon: ShieldCheck,
   },
   {
-    title: "Transparent Pricing",
+    title: "Texas-Registered Physicians",
     description:
-      "Clear evaluation fees with no hidden state card fees for the physician evaluation.",
-    icon: Wallet,
+      "Get evaluated by physicians registered with the Texas Compassionate Use Program who can assess your eligibility under state guidelines.",
+    icon: Stethoscope,
   },
   {
-    title: "Privacy-Focused Platform",
+    title: "100% Money-Back Guarantee",
     description:
-      "We prioritize protecting your personal and medical information throughout the process.",
-    icon: Lock,
+      "If your physician does not approve your prescription, you're covered by our money-back guarantee, subject to its terms.",
+    icon: BadgeDollarSign,
+  },
+  {
+    title: "Convenient Online Access",
+    description:
+      "Complete your evaluation from home without making an in-person office visit.",
+    icon: MonitorSmartphone,
+  },
+  {
+    title: "Continued Patient Assistance",
+    description:
+      "From understanding your prescription to getting help with renewal, our team is available to guide you through the process.",
+    icon: RefreshCw,
   },
 ];

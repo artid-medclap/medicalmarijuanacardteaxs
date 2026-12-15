@@ -5,38 +5,47 @@ export type FaqItem = {
 
 export const faqItems: FaqItem[] = [
   {
-    question: "How To Get a Medical Marijuana Card in Texas?",
+    question: "Do I need a medical marijuana card in Texas?",
     answer:
-      "With Medical Marijuana Doctor Texas, you can complete an online medical evaluation with a licensed Texas physician. If the physician approves you for low-THC medical cannabis, your prescription is securely entered into the Compassionate Use Registry of Texas (CURT)."
+      "No. Texas does not issue a separate card. Your physician registers your prescription in the state's Compassionate Use Registry of Texas (CURT), and you can pick up your medicine from a licensed dispensing organization.",
   },
   {
-    question: "Do Texas Medical Marijuana Doctors Approve Every Patient?",
+    question: "Can a minor get a prescription in Texas?",
     answer:
-      "No. Texas medical marijuana doctors approve medical cannabis only when clinically appropriate, based on diagnosis, medical history, and state guidelines.",
+      "Texas sets no minimum age, but patients under 18 must have a legal guardian, who is recorded in the state registry and picks up the prescription.",
   },
   {
-    question: "How Much Does A Texas MMJ Card Cost?",
+    question:
+      "Do I need medical records for my Texas medical marijuana evaluation?",
     answer:
-      "With Medical Marijuana Doctor Texas, the physician evaluation fee is $149 for new patients and $129 for renewals. Certification is issued only if approved by a licensed Texas physician. Texas does not charge a state fee, and there are no hidden costs. Patients can pay securely using Sezzle or a credit or debit card."
-      },
-  {
-    question: "Who Can Evaluate Me for a Medical Cannabis Card In Texas?",
-    answer:
-      "Only licensed physicians registered with the Texas Compassionate Use Program (CUP) can evaluate and prescribe low-THC medical cannabis to patients in Texas. These doctors are listed in the Compassionate Use Registry of Texas (CURT) maintained by the Texas Department of Public Safety."
+      "Medical records can help your physician understand your diagnosis, symptoms and treatment history. Bring any relevant documents you have. Your physician can explain whether additional records are needed.",
   },
   {
-    question: "What Happens After a Texas Doctor Approves My Application For Medical Cannabis Card?",
+    question:
+      "How long does it take to get a medical marijuana prescription in Texas?",
     answer:
-      "If clinically approved, the licensed Texas physician enters your prescription into the Compassionate Use Registry of Texas (CURT). This secure state registry allows licensed dispensaries to verify your authorization electronically. Once your prescription is active in CURT, you may purchase medical cannabis from a licensed Texas dispensary using your government-issued ID."
+      "The timing can depend on appointment availability, the physician's evaluation and whether additional medical information is needed. If approved, your physician can enter the prescription into CURT. Ask your physician about the expected timeline during your consultation.",
   },
   {
-    question: "Who Can Evaluate Me For Medical Cannabis In Texas?",
+    question: "Can I get a Texas medical marijuana prescription online?",
     answer:
-      "In Texas, medical cannabis evaluations are conducted by physicians who are registered with the Texas Compassionate Use Program (CUP). To be considered, you must be a permanent Texas resident and have a qualifying medical condition or symptoms recognized under state program guidelines."
+      "Yes. Eligible patients can complete a telehealth evaluation with a Texas-registered physician. The physician must assess your medical history and determine whether you qualify under the Texas Compassionate Use Program.",
   },
   {
-    question: "Can I Use An Out-of-State MMJ Card In Texas?",
+    question:
+      "Can I visit any dispensary in Texas after receiving my prescription?",
     answer:
-      "No. Texas does not offer medical marijuana reciprocity or out-of-state MMJ cards. Only patients evaluated and certified by a Texas-licensed physician registered with the Compassionate Use Program (CUP) may legally obtain low-THC medical cannabis in Texas."
-  }
+      "No. You must use a dispensing organization licensed under the Texas Compassionate Use Program. These organizations can verify your prescription through CURT and provide the products permitted under the program.",
+  },
+  {
+    question:
+      "Does Texas charge a state fee for a medical marijuana card?",
+    answer:
+      "No. Texas does not issue a separate medical marijuana card or charge a patient registration fee for one. However, physician evaluation fees and medical cannabis product costs may apply.",
+  },
+  {
+    question: "How much does a medical weed card cost in Texas?",
+    answer:
+      "Texas does not charge a separate state fee for a medical marijuana card. However, physician evaluation fees and the cost of medical cannabis products may apply. Contact your physician or service provider for current evaluation pricing.",
+  },
 ];

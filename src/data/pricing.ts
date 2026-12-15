@@ -5,6 +5,7 @@ export type PricingPlan = {
   previousPrice?: number;
   featured?: boolean;
   badge?: string;
+  description: string;
   features: string[];
   cta: string;
   ctaHref: string;
@@ -17,29 +18,36 @@ export const pricingPlans: PricingPlan[] = [
     price: 149,
     previousPrice: 199,
     featured: true,
-    badge: "Most Popular",
+    badge: "Save $50",
+    description:
+      "For patients applying for their first Texas medical marijuana prescription.",
     features: [
-      "Licensed physician evaluation",
-      "Online consultation",
-      "CURT-related physician process",
-      "Secure patient platform",
+      "Consultation with a Texas-licensed physician",
+      "Online medical evaluation",
+      "CURT prescription if approved",
+      "Secure patient portal",
+      "Money-back guarantee",
       "Patient support",
     ],
-    cta: "Get Your Card",
+    cta: "Start Your Evaluation",
     ctaHref: "#apply",
   },
   {
     id: "renewal",
-    name: "Renewal Evaluation",
+    name: "Prescription Renewal",
     price: 129,
     previousPrice: 179,
+    badge: "Save $50",
+    description:
+      "For existing patients looking to renew their Texas medical marijuana prescription.",
     features: [
-      "Physician evaluation",
-      "Renewal support",
-      "Online process",
+      "Consultation with a Texas-licensed physician",
+      "Online renewal evaluation",
+      "CURT prescription if approved",
+      "Secure renewal process",
       "Patient support",
     ],
-    cta: "Renew Your Card",
+    cta: "Renew Your Prescription",
     ctaHref: "#apply",
   },
 ];

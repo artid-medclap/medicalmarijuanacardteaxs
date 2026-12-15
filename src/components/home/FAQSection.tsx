@@ -2,10 +2,10 @@
 
 import { Container } from "@/components/ui/Container";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { faqItems } from "@/data/faq";
 import { cn } from "@/lib/utils";
 import { ChevronDown } from "lucide-react";
+import Image from "next/image";
 import { useId, useState } from "react";
 
 export function FAQSection() {
@@ -13,70 +13,116 @@ export function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="bg-surface-alt py-16 md:py-24">
-      <Container>
+    <section
+      id="faq"
+      className="relative overflow-hidden bg-surface-alt py-16 md:py-24"
+    >
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/25 to-transparent"
+        aria-hidden
+      />
+      <Container className="relative">
         <ScrollReveal>
-          <SectionHeading title="Frequently Asked Questions" />
+          <p className="text-center text-xs font-bold uppercase tracking-[0.18em] text-accent">
+            Common questions
+          </p>
+          <h2 className="mx-auto mt-3 max-w-3xl text-center text-h2 font-bold tracking-tight text-foreground">
+            Frequently Asked Questions
+          </h2>
         </ScrollReveal>
 
-        <ScrollReveal delay={120} className="mt-10 space-y-3">
-          {faqItems.map((item, index) => {
-            const isOpen = openIndex === index;
-            const panelId = `${baseId}-panel-${index}`;
-            const buttonId = `${baseId}-button-${index}`;
+        <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+          <ScrollReveal className="h-full">
+            <div className="group relative h-full min-h-[420px] overflow-hidden rounded-[var(--radius-card)] border border-border/80 bg-white shadow-[var(--shadow-card)]">
+              <Image
+                src="/images/hero_image.webp"
+                alt="Patient completing a private Texas medical marijuana telehealth evaluation"
+                fill
+                className="object-cover transition-transform duration-700 ease-premium group-hover:scale-105"
+                sizes="(min-width: 1024px) 45vw, 100vw"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-primary/55 via-primary/5 to-transparent"
+                aria-hidden
+              />
+              <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-white/40 bg-white/90 p-5 shadow-[var(--shadow-soft)] backdrop-blur-sm">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">
+                  Clear answers, every step
+                </p>
+                <p className="mt-2 text-body font-semibold leading-relaxed text-foreground">
+                  Understand Texas requirements before and after your evaluation.
+                </p>
+              </div>
+            </div>
+          </ScrollReveal>
 
-            return (
-              <article
-                key={item.question}
-                className={cn(
-                  "overflow-hidden rounded-[var(--radius-card)] border border-border/80 bg-white shadow-[var(--shadow-soft)] transition-all duration-300 ease-premium",
-                  isOpen && "border-primary/25 shadow-[var(--shadow-card)]"
-                )}
-              >
-                <h3>
-                  <button
-                    id={buttonId}
-                    type="button"
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-body font-semibold text-foreground transition-colors duration-300 ease-premium hover:bg-surface/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() =>
-                      setOpenIndex((current) =>
-                        current === index ? null : index
-                      )
-                    }
+          <div className="relative z-10">
+            <ScrollReveal
+              delay={120}
+              className="space-y-3 rounded-[var(--radius-card)] bg-surface-alt/85 p-2 shadow-[var(--shadow-card)] backdrop-blur-sm"
+            >
+              {faqItems.map((item, index) => {
+                const isOpen = openIndex === index;
+                const panelId = `${baseId}-panel-${index}`;
+                const buttonId = `${baseId}-button-${index}`;
+
+                return (
+                  <article
+                    key={item.question}
+                    className={cn(
+                      "overflow-hidden rounded-[var(--radius-card)] border border-border/80 bg-white shadow-[var(--shadow-soft)] transition-all duration-300 ease-premium",
+                      isOpen &&
+                        "border-primary/25 shadow-[var(--shadow-card)]"
+                    )}
                   >
-                    <span>{item.question}</span>
-                    <ChevronDown
+                    <h3>
+                      <button
+                        id={buttonId}
+                        type="button"
+                        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-foreground transition-colors duration-300 ease-premium hover:bg-surface/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary sm:text-body"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() =>
+                          setOpenIndex((current) =>
+                            current === index ? null : index
+                          )
+                        }
+                      >
+                        <span>{item.question}</span>
+                        <ChevronDown
+                          className={cn(
+                            "h-5 w-5 shrink-0 text-primary transition-transform duration-300 ease-premium motion-reduce:transition-none",
+                            isOpen && "rotate-180"
+                          )}
+                          aria-hidden
+                        />
+                      </button>
+                    </h3>
+                    <div
                       className={cn(
-                        "h-5 w-5 shrink-0 text-primary transition-transform duration-300 ease-premium motion-reduce:transition-none",
-                        isOpen && "rotate-180"
+                        "grid transition-all duration-300 ease-premium motion-reduce:transition-none",
+                        isOpen
+                          ? "grid-rows-[1fr] opacity-100"
+                          : "grid-rows-[0fr] opacity-0"
                       )}
-                      aria-hidden
-                    />
-                  </button>
-                </h3>
-                <div
-                  className={cn(
-                    "grid transition-all duration-300 ease-premium motion-reduce:transition-none",
-                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                  )}
-                >
-                  <div className="overflow-hidden">
-                    <p
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={buttonId}
-                      className="px-5 pb-5 text-body leading-relaxed text-muted"
                     >
-                      {item.answer}
-                    </p>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </ScrollReveal>
+                      <div className="overflow-hidden">
+                        <p
+                          id={panelId}
+                          role="region"
+                          aria-labelledby={buttonId}
+                          className="px-5 pb-5 text-sm leading-relaxed text-muted sm:text-body"
+                        >
+                          {item.answer}
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </ScrollReveal>
+          </div>
+        </div>
       </Container>
     </section>
   );

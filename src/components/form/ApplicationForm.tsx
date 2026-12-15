@@ -32,7 +32,13 @@ import {
 import Link from "next/link";
 import { type ChangeEvent, type SubmitEvent, useState } from "react";
 
-export function ApplicationForm({ className }: { className?: string }) {
+export function ApplicationForm({
+  className,
+  variant = "default",
+}: {
+  className?: string;
+  variant?: "default" | "modal";
+}) {
   const [values, setValues] = useState<ApplicationFormFields>(
     applicationFormInitialState
   );
@@ -95,24 +101,36 @@ export function ApplicationForm({ className }: { className?: string }) {
     <div
       className={cn(
         "relative rounded-2xl bg-gradient-to-br from-primary/25 via-accent/15 to-secondary/20 p-[1px] shadow-[var(--shadow-card-hover)]",
+        variant === "modal" &&
+          "rounded-[1.35rem] shadow-[0_28px_80px_-24px_rgb(0_107_114/45%)]",
         className
       )}
     >
       <form
-        id="apply"
         onSubmit={handleSubmit}
-        className="overflow-hidden rounded-[calc(1rem-1px)] bg-white"
+        className={cn(
+          "overflow-hidden rounded-[calc(1rem-1px)] bg-white",
+          variant === "modal" && "rounded-[calc(1.35rem-1px)]"
+        )}
         noValidate
       >
-        <div className="border-b border-border/60 bg-gradient-to-br from-surface-alt/80 to-white px-6 py-5 sm:px-7">
+        <div
+          className={cn(
+            "border-b border-border/60 bg-gradient-to-br from-surface-alt/80 to-white px-6 py-5 sm:px-7",
+            variant === "modal" && "pr-14"
+          )}
+        >
           <div className="flex items-start justify-between gap-3">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden />
                 Start Your Evaluation
               </span>
-              <h2 className="mt-3 text-h3 font-bold tracking-tight text-foreground">
-                Get Approved Today
+              <h2
+                id="apply-modal-title"
+                className="mt-3 text-h3 font-bold tracking-tight text-foreground"
+              >
+                Get Your Texas MMJ Card
               </h2>
               <p className="mt-1.5 text-body leading-relaxed text-muted">
                 Secure online form for your Texas physician evaluation.

@@ -1,3 +1,4 @@
+import { ApplyModalProvider } from "@/components/form/ApplyModal";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { siteConfig } from "@/data/homepage";
@@ -39,10 +40,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} min-h-full scroll-smooth`}>
-      <body className="flex min-h-full flex-col overflow-x-hidden bg-background text-foreground antialiased">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+      <body className="flex min-h-full flex-col overflow-x-clip bg-background text-foreground antialiased">
+        <ApplyModalProvider>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </ApplyModalProvider>
       </body>
     </html>
   );
