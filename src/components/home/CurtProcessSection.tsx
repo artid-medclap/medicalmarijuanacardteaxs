@@ -58,10 +58,10 @@ function CurtStepCard({
   };
 
   return (
-    <li className="flex justify-center">
+    <li className="flex justify-end">
       <ScrollReveal
         delay={index * 140}
-        className="flex w-full justify-center"
+        className="flex w-full justify-end"
         startHidden
       >
         <div className="relative w-full max-w-[350px]">
@@ -150,20 +150,20 @@ export function CurtProcessSection() {
 
       <Container className="relative">
         <ScrollReveal>
-          <p className="text-center text-xs font-bold uppercase tracking-[0.18em] text-accent">
+          <p className="text-left text-xs font-bold uppercase tracking-[0.18em] text-accent">
             After your prescription
           </p>
-          <h2 className="mx-auto mt-3 max-w-4xl text-center text-h2 font-bold tracking-tight text-foreground">
+          <h2 className="mt-3 max-w-4xl text-left text-h2 font-bold tracking-tight text-foreground">
             What Happens After Your Prescription Is Entered into CURT?
           </h2>
-          <p className="mx-auto mt-4 max-w-3xl text-center text-body leading-relaxed text-muted">
+          <p className="mt-4 max-w-3xl text-left text-body leading-relaxed text-muted">
             Once your physician enters your prescription into the Compassionate
             Use Registry of Texas (CURT), you&apos;re one step closer to accessing
             medical cannabis. Here&apos;s what happens next:
           </p>
         </ScrollReveal>
 
-        <ol className="relative mx-auto mt-10 grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-14 xl:gap-20">
+        <ol className="relative ml-auto mr-0 mt-10 grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-14 xl:gap-20">
           {curtSteps.map((step, index) => (
             <CurtStepCard key={step.title} step={step} index={index} />
           ))}
