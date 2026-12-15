@@ -55,6 +55,13 @@ const pickPoint = (zone: number) => ({
   x: between(ZONES[zone % ZONES.length].x),
   y: between(ZONES[zone % ZONES.length].y),
 });
+const initialPoint = (zone: number) => {
+  const selectedZone = ZONES[zone % ZONES.length];
+  return {
+    x: (selectedZone.x[0] + selectedZone.x[1]) / 2,
+    y: (selectedZone.y[0] + selectedZone.y[1]) / 2,
+  };
+};
 
 type Slot = {
   id: number; // changes on swap so React remounts the card
@@ -67,7 +74,7 @@ type Slot = {
 function OrbitCard({ name, icon: Icon }: Condition) {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const cardWidth =
-    name.length <= 18 ? 10.5 : name.length <= 34 ? 14.5 : 21;
+    name.length <= 18 ? 10.5 : name.length <= 34 ? 14.5 : 24;
 
   const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -101,7 +108,7 @@ function FloatingCards() {
     RANDOM_CONDITIONS.slice(0, VISIBLE_CARD_COUNT).map((item, i) => ({
       id: i,
       item,
-      ...pickPoint(i),
+      ...initialPoint(i),
       visible: true,
     }))
   );
@@ -118,6 +125,15 @@ function FloatingCards() {
     slotsRef.current = next;
     setSlots(next);
   }, []);
+
+  useEffect(() => {
+    commit(
+      slotsRef.current.map((slot, i) => ({
+        ...slot,
+        ...pickPoint(i),
+      }))
+    );
+  }, [commit]);
 
   const later = useCallback((fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms));
