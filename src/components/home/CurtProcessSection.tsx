@@ -64,7 +64,7 @@ function CurtStepCard({
         className="flex w-full justify-end"
         startHidden
       >
-        <div className="relative w-full max-w-[350px]">
+        <div className="relative w-full max-w-[330px]">
           <span
             className={cn(
               "pointer-events-none absolute inset-5 -z-10 rounded-full bg-primary/20 blur-2xl transition-all duration-500 ease-premium",
@@ -85,7 +85,7 @@ function CurtStepCard({
           />
           <article
             className={cn(
-              "group relative flex aspect-square w-full flex-col items-center justify-center overflow-visible rounded-full border border-border/80 bg-card px-9 py-11 text-center shadow-[0_22px_55px_-28px_rgb(26_31_36/38%),0_10px_26px_-18px_rgb(0_107_114/30%)] transition-[transform,border-color,box-shadow] duration-500 ease-premium will-change-transform motion-reduce:transition-none",
+              "group relative flex aspect-square w-full flex-col items-center justify-center overflow-visible rounded-full border border-border/80 bg-card px-8 py-10 text-center shadow-[0_22px_55px_-28px_rgb(26_31_36/38%),0_10px_26px_-18px_rgb(0_107_114/30%)] transition-[transform,border-color,box-shadow] duration-500 ease-premium will-change-transform motion-reduce:transition-none",
               hovering &&
                 "border-primary/35 shadow-[0_34px_72px_-30px_rgb(0_107_114/44%),0_16px_36px_-22px_rgb(26_31_36/32%)]"
             )}
@@ -111,13 +111,13 @@ function CurtStepCard({
             <Icon className="h-9 w-9" aria-hidden />
           </div>
           <h3
-            className="relative z-[3] mt-5 text-h3 font-semibold text-primary"
+            className="relative z-[3] mt-5 text-xl font-semibold text-primary"
             style={{ transform: "translateZ(20px)" }}
           >
             {step.title}
           </h3>
           <p
-            className="relative z-[3] mt-2 text-sm leading-relaxed text-muted"
+            className="relative z-[3] mt-3 text-[16px] leading-relaxed text-muted"
             style={{ transform: "translateZ(14px)" }}
           >
             {step.description}

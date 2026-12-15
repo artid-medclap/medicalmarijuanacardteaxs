@@ -209,7 +209,7 @@ function BenefitCard({
 
             <h3
               className={cn(
-                "mt-3 font-semibold leading-snug transition-colors duration-300 ease-premium",
+                "mt-3 max-w-[150px] font-semibold leading-snug transition-colors duration-300 ease-premium",
                 active
                   ? "text-[15px] text-white sm:text-[15.5px] lg:text-[15px] xl:text-[16.5px]"
                   : "text-[16px] text-foreground sm:text-[17px] lg:text-[16px] xl:text-[17.5px]"
@@ -229,7 +229,7 @@ function BenefitCard({
               style={{ transform: "translateZ(12px)" }}
             >
               <div className="overflow-hidden">
-                <p className="text-[12px] leading-[1.5] text-white/90 sm:text-[12.5px] lg:text-[12px] xl:text-[13px]">
+                <p className="mx-auto max-w-[130px] text-[10px] leading-[1.25] text-white/90">
                   {benefit.description}
                 </p>
               </div>
