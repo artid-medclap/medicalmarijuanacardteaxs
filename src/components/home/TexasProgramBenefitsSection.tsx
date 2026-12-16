@@ -28,7 +28,7 @@ const benefits: Benefit[] = [
     icon: Scale,
   },
   {
-    title: "Physician-Guided Treatment",
+    title: "Physician Guided Treatment",
     description:
       "Receive an individual medical evaluation from a Texas-registered physician.",
     icon: Stethoscope,
@@ -183,11 +183,12 @@ function BenefitCard({
 
           <div
             className={cn(
-              "relative z-10 flex flex-col items-center text-center",
+              "relative z-10 flex flex-col items-center text-center transition-transform duration-300 ease-premium",
               isCircle
                 ? "max-w-[214px] xl:max-w-[234px]"
-                : "max-w-[186px] sm:max-w-[196px] lg:max-w-[190px] xl:max-w-[214px]"
+                : "max-w-[170px] sm:max-w-[180px] lg:max-w-[174px] xl:max-w-[190px]"
             )}
+            style={{ transform: `translateY(${active ? 0 : -4}px)` }}
           >
             <div
               className={cn(
@@ -201,18 +202,19 @@ function BenefitCard({
               <Icon
                 className={cn(
                   "transition-[width,height] duration-500 ease-premium",
-                  active ? "h-5 w-5" : "h-6 w-6"
+                  active ? "h-6 w-6" : "h-7 w-7"
                 )}
                 aria-hidden
               />
             </div>
 
             <h3
+              aria-hidden={active}
               className={cn(
-                "mt-3 max-w-[150px] font-semibold leading-snug transition-colors duration-300 ease-premium",
+                "max-w-[170px] font-semibold leading-snug transition-[font-size,color,opacity,max-height,margin] duration-300 ease-premium",
                 active
-                  ? "text-[15px] text-white sm:text-[15.5px] lg:text-[15px] xl:text-[16.5px]"
-                  : "text-[16px] text-foreground sm:text-[17px] lg:text-[16px] xl:text-[17.5px]"
+                  ? "pointer-events-none mt-0 max-h-0 overflow-hidden text-[0px] text-white opacity-0"
+                  : "mx-auto text-center mt-2 max-h-16 text-[16px] text-foreground opacity-100 sm:text-[17px] lg:text-[16px] xl:text-[17.5px]"
               )}
               style={{ transform: "translateZ(18px)" }}
             >
@@ -229,7 +231,7 @@ function BenefitCard({
               style={{ transform: "translateZ(12px)" }}
             >
               <div className="overflow-hidden">
-                <p className="mx-auto max-w-[130px] text-[10px] leading-[1.25] text-white/90">
+                <p className="mx-auto max-w-[170px] text-[14px] leading-[1.3] text-white/90">
                   {benefit.description}
                 </p>
               </div>
