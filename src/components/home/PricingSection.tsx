@@ -5,8 +5,23 @@ import { Container } from "@/components/ui/Container";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { pricingPlans } from "@/data/pricing";
 import { cn } from "@/lib/utils";
-import { Check, RefreshCw, Sparkles, Stethoscope } from "lucide-react";
-import { useState, type PointerEvent } from "react";
+import { Check, RefreshCw, Stethoscope } from "lucide-react";
+
+function SaveRibbon() {
+  return (
+    <>
+      <span className="sr-only">50 percent off</span>
+      <div
+        className="pointer-events-none absolute right-0 top-0 z-10 h-[7.25rem] w-[7.25rem] overflow-hidden"
+        aria-hidden
+      >
+        <span className="absolute right-[-2.15rem] top-[1.45rem] w-[10.5rem] rotate-45 bg-accent py-1.5 text-center text-[11px] font-bold uppercase tracking-[0.12em] text-white shadow-[0_6px_16px_-8px_rgb(71_179_45/70%)]">
+          50% off
+        </span>
+      </div>
+    </>
+  );
+}
 
 function PricingCard({
   plan,
@@ -15,16 +30,7 @@ function PricingCard({
   plan: (typeof pricingPlans)[number];
   index: number;
 }) {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const [hovering, setHovering] = useState(false);
   const Icon = index === 0 ? Stethoscope : RefreshCw;
-
-  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const px = (event.clientX - rect.left) / rect.width - 0.5;
-    const py = (event.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: py * -12, y: px * 14 });
-  };
 
   return (
     <li className="flex">
@@ -33,89 +39,32 @@ function PricingCard({
         className="flex h-full w-full"
         startHidden
       >
-        <div className="relative h-full w-full">
-          <span
-            className={cn(
-              "pointer-events-none absolute inset-4 -z-10 rounded-[var(--radius-card)] bg-primary/20 blur-2xl transition-all duration-500 ease-premium",
-              hovering
-                ? "translate-y-7 scale-[1.04] opacity-90"
-                : "translate-y-4 scale-[0.96] opacity-55"
-            )}
-            aria-hidden
-          />
-          <span
-            className={cn(
-              "pointer-events-none absolute inset-x-8 bottom-0 -z-20 h-20 rounded-full bg-primary/25 blur-xl transition-all duration-500 ease-premium",
-              hovering
-                ? "translate-y-9 scale-110 opacity-80"
-                : "translate-y-6 scale-95 opacity-45"
-            )}
-            aria-hidden
-          />
-          <article
-            className={cn(
-              "group relative flex h-full w-full flex-col overflow-hidden rounded-[var(--radius-card)] border bg-card p-6 shadow-[0_18px_50px_-24px_rgb(26_31_36/35%),0_8px_24px_-18px_rgb(0_107_114/28%)] transition-[transform,border-color,box-shadow] duration-500 ease-premium will-change-transform motion-reduce:transition-none sm:p-8",
-              plan.featured
-                ? "border-primary/35 ring-1 ring-primary/15"
-                : "border-border/80",
-              hovering &&
-                "border-primary/45 shadow-[0_32px_70px_-30px_rgb(0_107_114/42%),0_14px_34px_-20px_rgb(26_31_36/30%)]"
-            )}
-            onPointerEnter={() => setHovering(true)}
-            onPointerMove={handlePointerMove}
-            onPointerLeave={() => {
-              setHovering(false);
-              setTilt({ x: 0, y: 0 });
-            }}
-            style={{
-              transform: `perspective(1200px) translateY(${hovering ? -14 : 0}px) translateZ(${hovering ? 24 : 0}px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-              transformStyle: "preserve-3d",
-            }}
-          >
+        <article
+          className={cn(
+            "group relative flex h-full w-full flex-col overflow-hidden rounded-[28px] border border-primary/15 bg-white px-6 pb-0 pt-7 shadow-[0_14px_35px_-22px_rgb(0_107_114/35%)] transition-[transform,border-color,box-shadow,background] duration-500 ease-premium hover:-translate-y-3 hover:border-primary/35 hover:bg-[linear-gradient(145deg,#ffffff_0%,#eaf6f5_62%,#edf8df_100%)] hover:shadow-[0_30px_70px_-28px_rgb(0_107_114/48%)] sm:px-8 sm:pt-8"
+          )}
+        >
+          <SaveRibbon />
           <div
-            className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-primary/10 blur-3xl transition-transform duration-700 ease-premium group-hover:translate-x-4 group-hover:-translate-y-3"
+            className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-primary/10 blur-3xl transition-transform duration-700 group-hover:translate-x-4 group-hover:-translate-y-2"
             aria-hidden
           />
-          <div
-            className="pointer-events-none absolute inset-x-8 bottom-0 h-24 rounded-full bg-primary/10 blur-3xl transition-opacity duration-500 group-hover:opacity-90"
-            aria-hidden
-          />
-          {plan.featured ? (
-            <div className="absolute right-0 top-0 rounded-bl-[var(--radius-card)] bg-accent px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-white">
-              Most popular
-            </div>
-          ) : null}
 
-          <div className="relative flex items-start justify-between gap-4">
-            <div
-              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-[0_10px_24px_-14px_rgb(0_107_114/55%)] transition-[transform,background-color,color] duration-500 ease-premium group-hover:-translate-y-1 group-hover:bg-primary group-hover:text-white"
-              style={{ transform: "translateZ(34px)" }}
-            >
-              <Icon className="h-7 w-7" aria-hidden />
-            </div>
-            {plan.badge ? (
-              <span
-                className="inline-flex items-center gap-1.5 rounded-full bg-accent-warm/25 px-3 py-1.5 text-xs font-bold text-foreground"
-                style={{ transform: "translateZ(20px)" }}
-              >
-                <Sparkles className="h-3.5 w-3.5 text-accent" aria-hidden />
-                {plan.badge}
-              </span>
-            ) : null}
+          <div className="relative flex items-start pr-10">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-[transform,background-color,color,box-shadow] duration-500 group-hover:-translate-y-1 group-hover:scale-105 group-hover:bg-primary group-hover:text-white group-hover:shadow-[0_12px_25px_-12px_rgb(0_107_114/55%)]">
+              <Icon className="h-6 w-6" aria-hidden />
+            </span>
           </div>
 
-          <div className="relative mt-6" style={{ transform: "translateZ(26px)" }}>
+          <div className="mt-6">
             <h3 className="text-h3 font-semibold text-foreground">{plan.name}</h3>
             <p className="mt-3 text-body leading-relaxed text-muted">
               {plan.description}
             </p>
           </div>
 
-          <div
-            className="relative mt-7 flex items-end gap-3"
-            style={{ transform: "translateZ(32px)" }}
-          >
-            <span className="text-5xl font-bold tracking-tight text-primary">
+          <div className="mt-6 flex items-end gap-3">
+            <span className="text-5xl font-bold tracking-tight text-primary transition-transform duration-500 group-hover:scale-[1.03]">
               ${plan.price}
             </span>
             {plan.previousPrice ? (
@@ -125,17 +74,14 @@ function PricingCard({
             ) : null}
           </div>
 
-          <div
-            className="relative mt-7 h-px bg-gradient-to-r from-primary/30 via-primary/10 to-transparent"
-            aria-hidden
-          />
-          <ul className="relative mt-7 flex-1 space-y-3.5" style={{ transform: "translateZ(16px)" }}>
+          <div className="mt-7 h-px bg-primary/15" aria-hidden />
+          <ul className="mt-7 flex-1 space-y-4">
             {plan.features.map((feature) => (
               <li
                 key={feature}
                 className="flex items-start gap-3 text-body leading-relaxed text-muted"
               >
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-success/12 text-success">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent/12 text-accent">
                   <Check className="h-3.5 w-3.5" aria-hidden />
                 </span>
                 <span>{feature}</span>
@@ -146,12 +92,14 @@ function PricingCard({
           <Button
             href={plan.ctaHref}
             size="lg"
-            className="relative mt-8 w-full shrink-0 shadow-[0_14px_30px_-18px_rgb(0_107_114/70%)]"
+            className={cn(
+              "mx-[-24px] mt-8 min-h-16 w-[calc(100%+48px)] rounded-none border-0 text-base font-bold text-white shadow-none transition-[filter,box-shadow] duration-500 group-hover:brightness-105 group-hover:shadow-[0_-10px_30px_-18px_rgb(0_107_114/45%)] sm:mx-[-32px] sm:w-[calc(100%+64px)]",
+              "bg-[linear-gradient(100deg,#006b72_0%,#48d6e0_100%)]"
+            )}
           >
             {plan.cta}
           </Button>
-          </article>
-        </div>
+        </article>
       </ScrollReveal>
     </li>
   );
@@ -178,9 +126,6 @@ export function PricingSection() {
 
       <Container className="relative">
         <ScrollReveal>
-          <p className="text-center text-xs font-bold uppercase tracking-[0.18em] text-accent">
-            Clear rates. No surprises.
-          </p>
           <h2 className="mx-auto mt-3 max-w-4xl text-center text-h2 font-bold tracking-tight text-foreground">
             Transparent Pricing for Your Medical Marijuana Evaluation in Texas
           </h2>

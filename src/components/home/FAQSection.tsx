@@ -23,9 +23,6 @@ export function FAQSection() {
       />
       <Container className="relative">
         <ScrollReveal>
-          <p className="text-center text-xs font-bold uppercase tracking-[0.18em] text-accent">
-            Common questions
-          </p>
           <h2 className="mx-auto mt-3 max-w-3xl text-center text-h2 font-bold tracking-tight text-foreground">
             Frequently Asked Questions
           </h2>

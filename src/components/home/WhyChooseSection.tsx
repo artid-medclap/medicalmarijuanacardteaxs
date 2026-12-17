@@ -198,9 +198,6 @@ export function WhyChooseSection() {
 
       <Container className="relative">
         <ScrollReveal>
-          <p className="text-center text-xs font-bold uppercase tracking-[0.18em] text-accent">
-            Patient-focused care
-          </p>
           <h2 className="mx-auto mt-3 max-w-4xl text-center text-h2 font-bold tracking-tight text-foreground">
             Why choose Medical Marijuana Doctor Texas
           </h2>

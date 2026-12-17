@@ -100,12 +100,12 @@ function BenefitCard({
             "group relative flex cursor-pointer items-center justify-center outline-none transition-[transform,background-color,border-color,box-shadow] duration-500 ease-premium will-change-transform motion-reduce:transition-none",
             isCircle
               ? cn(
-                  "h-[220px] w-[220px] rounded-full border p-5 sm:h-[230px] sm:w-[230px] lg:h-[224px] lg:w-[224px] xl:h-[246px] xl:w-[246px] xl:p-6",
+                  "h-[150px] w-[150px] rounded-full border p-2 sm:h-[170px] sm:w-[170px] lg:h-[180px] lg:w-[180px] xl:h-[190px] xl:w-[190px] xl:p-1",
                   active
                     ? "border-primary bg-primary shadow-[var(--shadow-card-hover)]"
                     : "border-border/80 bg-card shadow-[var(--shadow-card)]"
                 )
-              : "h-[240px] w-[240px] sm:h-[248px] sm:w-[248px] lg:h-[244px] lg:w-[244px] xl:h-[264px] xl:w-[264px]"
+              : "h-[150px] w-[150px] sm:h-[170px] sm:w-[170px] lg:h-[180px] lg:w-[180px] xl:h-[220px] xl:w-[220px]"
           )}
           onPointerEnter={(event) => {
             if (event.pointerType === "mouse") {
@@ -157,7 +157,7 @@ function BenefitCard({
           ) : (
             <div
               className={cn(
-                "pointer-events-none absolute h-[190px] w-[190px] rotate-45 overflow-hidden rounded-[36px] border transition-[background-color,border-color,box-shadow] duration-500 ease-premium sm:h-[198px] sm:w-[198px] sm:rounded-[38px] lg:h-[194px] lg:w-[194px] lg:rounded-[38px] xl:h-[214px] xl:w-[214px] xl:rounded-[42px]",
+                "pointer-events-none absolute h-[150px] w-[150px] rotate-45 overflow-hidden rounded-[30px] border transition-[background-color,border-color,box-shadow] duration-500 ease-premium sm:h-[170px] sm:w-[170px] sm:rounded-[32px] lg:h-[180px] lg:w-[180px] lg:rounded-[34px] xl:h-[190px] xl:w-[190px] xl:rounded-[40px]",
                 active
                   ? "border-primary bg-primary shadow-[var(--shadow-card-hover)]"
                   : "border-border/80 bg-card shadow-[var(--shadow-card)]"
@@ -185,7 +185,7 @@ function BenefitCard({
             className={cn(
               "relative z-10 flex flex-col items-center text-center transition-transform duration-300 ease-premium",
               isCircle
-                ? "max-w-[214px] xl:max-w-[234px]"
+                ? "max-w-[224px] xl:max-w-[224px]"
                 : "max-w-[170px] sm:max-w-[180px] lg:max-w-[174px] xl:max-w-[190px]"
             )}
             style={{ transform: `translateY(${active ? 0 : -4}px)` }}
@@ -194,15 +194,15 @@ function BenefitCard({
               className={cn(
                 "relative flex shrink-0 items-center justify-center rounded-2xl transition-[width,height,transform,background-color,color,box-shadow] duration-500 ease-premium",
                 active
-                  ? "h-10 w-10 -translate-y-0.5 bg-white text-primary shadow-[0_6px_16px_-4px_rgb(0_0_0/20%)]"
-                  : "h-12 w-12 bg-primary/10 text-primary shadow-[inset_0_0_0_1px_rgb(0_107_114/10%)]"
+                  ? "h-9 w-9 -translate-y-0.5 bg-white text-primary shadow-[0_6px_16px_-4px_rgb(0_0_0/20%)]"
+                  : "h-10 w-10 bg-primary/10 text-primary shadow-[inset_0_0_0_1px_rgb(0_107_114/10%)]"
               )}
               style={{ transform: "translateZ(24px)" }}
             >
               <Icon
                 className={cn(
                   "transition-[width,height] duration-500 ease-premium",
-                  active ? "h-6 w-6" : "h-7 w-7"
+                  active ? "h-7 w-7" : "h-7 w-7"
                 )}
                 aria-hidden
               />
@@ -211,10 +211,10 @@ function BenefitCard({
             <h3
               aria-hidden={active}
               className={cn(
-                "max-w-[170px] font-semibold leading-snug transition-[font-size,color,opacity,max-height,margin] duration-300 ease-premium",
+                "max-w-[140px] font-bold leading-snug transition-[font-size,color,opacity,max-height,margin] duration-300 ease-premium",
                 active
                   ? "pointer-events-none mt-0 max-h-0 overflow-hidden text-[0px] text-white opacity-0"
-                  : "mx-auto text-center mt-2 max-h-16 text-[16px] text-foreground opacity-100 sm:text-[17px] lg:text-[16px] xl:text-[17.5px]"
+                  : "mx-auto text-center mt-2 max-h-16 !text-md text-foreground opacity-100 sm:!text-sm lg:!text-sm xl:!text-sm"
               )}
               style={{ transform: "translateZ(18px)" }}
             >
@@ -231,7 +231,7 @@ function BenefitCard({
               style={{ transform: "translateZ(12px)" }}
             >
               <div className="overflow-hidden">
-                <p className="mx-auto max-w-[170px] text-[14px] leading-[1.3] text-white/90">
+                <p className="mx-auto max-w-[170px] text-[12px] leading-[1.3] text-white/90">
                   {benefit.description}
                 </p>
               </div>
@@ -308,9 +308,6 @@ export function TexasProgramBenefitsSection() {
 
       <Container className="relative">
         <ScrollReveal>
-          <p className="text-center text-xs font-bold uppercase tracking-[0.18em] text-accent">
-            Texas Compassionate Use Program
-          </p>
           <h2 className="mx-auto mt-3 max-w-3xl text-center text-h2 font-bold tracking-tight text-foreground">
             Benefits of the Texas Medical Marijuana Program
           </h2>
@@ -336,10 +333,10 @@ export function TexasProgramBenefitsSection() {
           </ol>
 
           <ScrollReveal delay={160} startHidden>
-            <div className="relative z-20 my-8 flex justify-center lg:my-10">
-              <div className="inline-flex h-[68px] items-center gap-3 rounded-full border-2 border-white bg-primary px-7 text-white shadow-[0_14px_34px_-10px_rgb(0_107_114/45%)] ring-1 ring-primary/25">
+            <div className="relative z-20 my-7 flex justify-center lg:my-10">
+              <div className="inline-flex h-[58px] items-center gap-2 rounded-full border-2 border-white bg-primary px-5 text-white shadow-[0_14px_34px_-10px_rgb(0_107_114/45%)] ring-1 ring-primary/25">
                 <span
-                  className="inline-flex h-2.5 w-2.5 rounded-full bg-accent shadow-[0_0_0_4px_rgb(71_179_45/25%)]"
+                  className="inline-flex h-3.5 w-3.5 rounded-full bg-accent shadow-[0_0_0_4px_rgb(71_179_45/25%)]"
                   aria-hidden
                 />
                 <span className="text-sm font-bold uppercase tracking-[0.14em] sm:text-base">

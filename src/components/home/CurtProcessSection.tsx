@@ -58,13 +58,13 @@ function CurtStepCard({
   };
 
   return (
-    <li className="flex justify-end">
+    <li className="flex justify-center">
       <ScrollReveal
         delay={index * 140}
-        className="flex w-full justify-end"
+        className="flex w-full justify-center"
         startHidden
       >
-        <div className="relative w-full max-w-[330px]">
+        <div className="relative mx-auto w-full max-w-[230px]">
           <span
             className={cn(
               "pointer-events-none absolute inset-5 -z-10 rounded-full bg-primary/20 blur-2xl transition-all duration-500 ease-premium",
@@ -76,7 +76,7 @@ function CurtStepCard({
           />
           <span
             className={cn(
-              "pointer-events-none absolute inset-x-10 bottom-0 -z-20 h-20 rounded-full bg-primary/25 blur-xl transition-all duration-500 ease-premium",
+              "pointer-events-none absolute inset-x-10 bottom-0 -z-20 mx-auto h-12 w-12 rounded-full bg-primary/25 blur-xl transition-all duration-500 ease-premium",
               hovering
                 ? "translate-y-8 scale-110 opacity-80"
                 : "translate-y-5 scale-95 opacity-45"
@@ -85,43 +85,39 @@ function CurtStepCard({
           />
           <article
             className={cn(
-              "group relative flex aspect-square w-full flex-col items-center justify-center overflow-visible rounded-full border border-border/80 bg-card px-8 py-10 text-center shadow-[0_22px_55px_-28px_rgb(26_31_36/38%),0_10px_26px_-18px_rgb(0_107_114/30%)] transition-[transform,border-color,box-shadow] duration-500 ease-premium will-change-transform motion-reduce:transition-none",
+              "group relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-full border border-border/80 bg-card px-9 py-8 text-center shadow-[0_22px_55px_-28px_rgb(26_31_36/38%),0_10px_26px_-18px_rgb(0_107_114/30%)] transition-[transform,border-color,box-shadow] duration-500 ease-premium will-change-transform motion-reduce:transition-none",
               hovering &&
                 "border-primary/35 shadow-[0_34px_72px_-30px_rgb(0_107_114/44%),0_16px_36px_-22px_rgb(26_31_36/32%)]"
             )}
-          onPointerEnter={() => setHovering(true)}
-          onPointerMove={handlePointerMove}
-          onPointerLeave={() => {
-            setHovering(false);
-            setTilt({ x: 0, y: 0 });
-          }}
+            onPointerEnter={() => setHovering(true)}
+            onPointerMove={handlePointerMove}
+            onPointerLeave={() => {
+              setHovering(false);
+              setTilt({ x: 0, y: 0 });
+            }}
             style={{
               transform: `perspective(1100px) translateY(${hovering ? -14 : 0}px) translateZ(${hovering ? 24 : 0}px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
               transformStyle: "preserve-3d",
             }}
           >
-          <div
-            className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-primary/8 blur-2xl"
-            aria-hidden
-          />
-          <div
-            className="relative z-[3] flex h-20 w-20 items-center justify-center rounded-full bg-primary text-white shadow-[0_12px_30px_-10px_rgb(0_107_114/45%)] transition-[transform,background-color] duration-500 ease-premium group-hover:scale-105 group-hover:bg-accent"
-            style={{ transform: "translateZ(28px)" }}
-          >
-            <Icon className="h-9 w-9" aria-hidden />
-          </div>
-          <h3
-            className="relative z-[3] mt-5 text-xl font-semibold text-primary"
-            style={{ transform: "translateZ(20px)" }}
-          >
-            {step.title}
-          </h3>
-          <p
-            className="relative z-[3] mt-3 text-[16px] leading-relaxed text-muted"
-            style={{ transform: "translateZ(14px)" }}
-          >
-            {step.description}
-          </p>
+            <div
+              className="pointer-events-none absolute -right-12 -top-12 h-12 w-12 rounded-full bg-primary/8 blur-2xl"
+              aria-hidden
+            />
+            <div
+              className="relative z-[3] mx-auto flex w-[72%] flex-col items-center"
+              style={{ transform: "translateZ(16px)" }}
+            >
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white shadow-[0_12px_30px_-10px_rgb(0_107_114/45%)] transition-[transform,background-color] duration-500 ease-premium group-hover:scale-105 group-hover:bg-accent">
+                <Icon className="h-6 w-6" aria-hidden />
+              </div>
+              <h4 className="mt-1 text-[16px] font-semibold leading-tight text-primary sm:text-[16px]">
+                {step.title}
+              </h4>
+              <p className="mt-1 text-[12px] leading-snug text-muted sm:text-[12px]">
+                {step.description}
+              </p>
+            </div>
           </article>
         </div>
       </ScrollReveal>
@@ -150,9 +146,6 @@ export function CurtProcessSection() {
 
       <Container className="relative">
         <ScrollReveal>
-          <p className="text-center text-xs font-bold uppercase tracking-[0.18em] text-accent">
-            After your prescription
-          </p>
           <h2 className="mt-3 max-w-4xl text-center mx-auto text-h2 font-bold tracking-tight text-foreground">
             What Happens After Your Prescription Is Entered into CURT?
           </h2>
@@ -163,7 +156,7 @@ export function CurtProcessSection() {
           </p>
         </ScrollReveal>
 
-        <ol className="relative ml-auto mr-0 mt-10 grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-14 xl:gap-20">
+        <ol className="relative mx-auto mt-10 grid max-w-5xl grid-cols-1 justify-items-center gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-3 lg:gap-12">
           {curtSteps.map((step, index) => (
             <CurtStepCard key={step.title} step={step} index={index} />
           ))}

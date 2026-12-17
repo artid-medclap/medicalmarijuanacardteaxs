@@ -70,6 +70,7 @@ export type ProcessStep = {
   step: number;
   title: string;
   description: string;
+  descriptionLink?: { text: string; href: string };
   image: string;
   imageAlt: string;
 };
@@ -96,6 +97,10 @@ export const processSteps: ProcessStep[] = [
     title: "Get your evaluation report",
     description:
       "If you qualify, your physician will write a medical cannabis prescription and submit it to the Compassionate Use Registry of Texas (CURT).",
+    descriptionLink: {
+      text: "Compassionate Use Registry of Texas (CURT)",
+      href: "https://51.38.134.54/section/compassionate-use-program/faq/compassionate-use-registry-texas-curt?__cpo=aHR0cHM6Ly93d3cuZHBzLnRleGFzLmdvdg",
+    },
     image: "/images/process3.png",
     imageAlt: "Physician completing a Texas medical cannabis evaluation report",
   },
@@ -117,7 +122,7 @@ export type PrepChecklistItem = {
 export const prepChecklistItems: PrepChecklistItem[] = [
   {
     title:
-      "Valid photo ID (Texas driver's license, state ID or other accepted government-issued ID)",
+      "Valid Texas photo ID",
     icon: IdCard,
   },
   {

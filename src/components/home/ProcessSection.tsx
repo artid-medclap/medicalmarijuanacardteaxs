@@ -100,12 +100,10 @@ function ProcessImageRing({
 function ProcessPortrait({
   image,
   imageAlt,
-  step,
   tiltFrom,
 }: {
   image: string;
   imageAlt: string;
-  step: number;
   tiltFrom: "left" | "right";
 }) {
   const rest = tiltFrom === "left" ? { x: 6, y: -10 } : { x: 6, y: 10 };
@@ -242,8 +240,9 @@ export function ProcessSection() {
       <Container>
         <ScrollReveal>
           <SectionHeading
-            title="How to Get Evaluated for Medical Marijuana"
-            description="Your medical marijuana evaluation starts with a few simple steps. From sharing your records to speaking with a Texas-registered physician, here's what to expect."
+            title=" How to Get Evaluated for Medical Marijuana: Step by Step"
+            description="Your medical marijuana evaluation starts with a few simple steps. From sharing your medical records to speaking with your Texas-registered physician, here's what you can expect throughout the process."
+            
           />
         </ScrollReveal>
 
@@ -266,7 +265,6 @@ export function ProcessSection() {
                     <ProcessPortrait
                       image={step.image}
                       imageAlt={step.imageAlt}
-                      step={step.step}
                       tiltFrom={imageRight ? "right" : "left"}
                     />
                   </ScrollReveal>
@@ -290,9 +288,27 @@ export function ProcessSection() {
                       <h3 className="text-h3 font-semibold text-primary">
                         {step.step}. {step.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-muted sm:text-body">
+                      <p className=" mt-2 text-sm leading-relaxed text-muted sm:text-body">
                         {step.description}
                       </p>
+                      {/* <p className="mt-2 text-sm leading-relaxed text-muted sm:text-body">
+                        {step.descriptionLink ? (
+                          <>
+                            {step.description.split(step.descriptionLink.text)[0]}
+                            <a
+                              href={step.descriptionLink.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-semibold text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:text-accent"
+                            >
+                              {step.descriptionLink.text}
+                            </a>
+                            {step.description.split(step.descriptionLink.text)[1]}
+                          </>
+                        ) : (
+                          step.description
+                        )}
+                      </p> */}
                     </article>
                   </ScrollReveal>
                 </div>

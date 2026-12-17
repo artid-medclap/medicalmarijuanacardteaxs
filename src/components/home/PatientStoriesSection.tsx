@@ -19,7 +19,7 @@ const reviews: Review[] = [
     initials: "t",
     time: "1 year ago",
     text: "Super easy, great customer service! Highly recommend.",
-    avatarClass: "bg-[#8b694f]",
+    avatarClass: "bg-primary",
   },
   {
     name: "Juan R Delgado II",
@@ -27,7 +27,7 @@ const reviews: Review[] = [
     time: "1 year ago",
     text:
       "I went to site chose document format, scheduled appt., and received consultation call within 2-3.",
-    avatarClass: "bg-[#4e6d74]",
+    avatarClass: "bg-primary-hover",
   },
   {
     name: "Lauren Schenck",
@@ -35,7 +35,7 @@ const reviews: Review[] = [
     time: "1 year ago",
     text:
       "I've been getting my license through MMJ for a while now- it's easy, convenient, and quick! The price is.",
-    avatarClass: "bg-[#835a55]",
+    avatarClass: "bg-[#00585e]",
   },
 ];
 
@@ -72,7 +72,7 @@ function RatingStars() {
       {Array.from({ length: 5 }, (_, index) => (
         <Star
           key={index}
-          className="h-6 w-6 fill-[#fabb05] text-[#fabb05]"
+          className="h-5 w-5 fill-[#fabb05] text-[#fabb05]"
           aria-hidden
         />
       ))}
@@ -86,19 +86,19 @@ function RatingStars() {
 
 function ReviewCard({ review }: { review: Review }) {
   return (
-    <article className="min-h-[238px] rounded-[22px] border border-[#d8e1e2] bg-white p-6 shadow-[0_2px_10px_rgba(25,55,58,0.08)]">
+    <article className="flex h-full min-h-[16.5rem] flex-col rounded-[22px] border border-primary/15 bg-white p-6 shadow-[var(--shadow-soft)] transition-[transform,box-shadow,border-color,background] duration-500 ease-premium hover:-translate-y-1 hover:border-primary/35 hover:bg-[linear-gradient(165deg,#fffdfb_0%,#eaf6f5_55%,#f3e4de_100%)] hover:shadow-[var(--shadow-card-hover)]">
       <div className="flex items-start gap-3">
         <div
-          className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-lg font-semibold text-white ${review.avatarClass}`}
+          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-body font-semibold text-white ${review.avatarClass}`}
           aria-hidden
         >
           {review.initials}
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="truncate text-[17px] font-semibold text-[#202124]">
+          <h3 className="truncate text-body font-semibold text-foreground">
             {review.name}
           </h3>
-          <p className="mt-0.5 text-sm text-[#5f6368]">{review.time}</p>
+          <p className="mt-0.5 text-sm text-muted">{review.time}</p>
         </div>
         <GoogleMark />
       </div>
@@ -107,7 +107,7 @@ function ReviewCard({ review }: { review: Review }) {
         <RatingStars />
       </div>
 
-      <p className="mt-4 text-[17px] leading-[1.55] text-[#3c4043]">
+      <p className="mt-4 flex-1 text-body leading-relaxed text-muted">
         {review.text}
       </p>
     </article>
@@ -129,13 +129,22 @@ export function PatientStoriesSection() {
   return (
     <section
       id="patient-stories"
-      className="relative overflow-hidden bg-[#eef5f5] py-12 md:py-16"
+      className="relative overflow-hidden bg-surface py-16 md:py-24"
     >
-      <Container>
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/25 to-transparent"
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-primary/8 blur-3xl"
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute -right-24 bottom-24 h-72 w-72 rounded-full bg-accent/8 blur-3xl"
+        aria-hidden
+      />
+      <Container className="relative">
         <ScrollReveal>
-          <p className="text-center text-xs font-bold uppercase tracking-[0.18em] text-accent">
-            Patient experiences
-          </p>
           <h2 className="mx-auto mt-3 max-w-4xl text-center text-h2 font-bold tracking-tight text-foreground">
             What our patients are saying
           </h2>
@@ -149,24 +158,24 @@ export function PatientStoriesSection() {
         <ScrollReveal className="mt-10" delay={120}>
           <div className="grid items-center gap-8 lg:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[250px_minmax(0,1fr)]">
             <div className="text-center lg:text-left">
-              <p className="text-[30px] font-bold tracking-[0.03em] text-[#1f2933] md:text-[34px]">
+              <p className="text-[24px] font-bold tracking-[0.03em] text-primary md:text-[34px]">
                 EXCELLENT
               </p>
               <RatingStars />
-              <p className="mt-2 text-sm text-[#3c4043]">
-                Based on 31 reviews
-              </p>
+            
               <div className="mt-3 flex justify-center lg:justify-start">
                 <GoogleLogo />
               </div>
             </div>
 
             <div className="relative">
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-3">
                 {visibleReviews.map((review, index) => (
                   <div
                     key={review.name}
-                    className={index === 0 ? "block" : "hidden md:block"}
+                    className={
+                      index === 0 ? "h-full" : "hidden h-full md:block"
+                    }
                   >
                     <ReviewCard review={review} />
                   </div>
@@ -176,7 +185,7 @@ export function PatientStoriesSection() {
               <button
                 type="button"
                 onClick={() => move(-1)}
-                className="absolute left-0 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#d8e1e2] bg-white text-[#5f6368] shadow-[0_2px_8px_rgba(25,55,58,0.12)] transition hover:text-[#202124] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:-translate-x-1/2"
+                className="absolute left-0 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-primary/20 bg-white text-primary shadow-[var(--shadow-soft)] transition-[background-color,color,border-color] duration-300 ease-premium hover:border-primary hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:-translate-x-1/2"
                 aria-label="Show previous reviews"
               >
                 <ChevronLeft className="h-6 w-6" aria-hidden />
@@ -184,7 +193,7 @@ export function PatientStoriesSection() {
               <button
                 type="button"
                 onClick={() => move(1)}
-                className="absolute right-0 top-1/2 flex h-11 w-11 translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#d8e1e2] bg-white text-[#5f6368] shadow-[0_2px_8px_rgba(25,55,58,0.12)] transition hover:text-[#202124] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:translate-x-1/2"
+                className="absolute right-0 top-1/2 flex h-11 w-11 translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-primary/20 bg-white text-primary shadow-[var(--shadow-soft)] transition-[background-color,color,border-color] duration-300 ease-premium hover:border-primary hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:translate-x-1/2"
                 aria-label="Show next reviews"
               >
                 <ChevronRight className="h-6 w-6" aria-hidden />
