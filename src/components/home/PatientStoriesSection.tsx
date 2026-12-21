@@ -86,10 +86,10 @@ function RatingStars() {
 
 function ReviewCard({ review }: { review: Review }) {
   return (
-    <article className="flex h-full min-h-[15.5rem] flex-col rounded-[22px] border border-primary/15 bg-white p-5 shadow-[var(--shadow-soft)] transition-[transform,box-shadow,border-color,background] duration-500 ease-premium hover:-translate-y-1 hover:border-primary/35 hover:bg-[linear-gradient(165deg,#fffdfb_0%,#eaf6f5_55%,#f3e4de_100%)] hover:shadow-[var(--shadow-card-hover)]">
+    <article className="flex h-full min-h-[13.5rem] flex-col rounded-[22px] border border-primary/15 bg-white p-5 shadow-[var(--shadow-soft)] transition-[transform,box-shadow,border-color,background] duration-500 ease-premium hover:-translate-y-1 hover:border-primary/35 hover:bg-[linear-gradient(165deg,#fffdfb_0%,#eaf6f5_55%,#f3e4de_100%)] hover:shadow-[var(--shadow-card-hover)]">
       <div className="flex items-start gap-3">
         <div
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white ${review.avatarClass}`}
+          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white ${review.avatarClass}`}
           aria-hidden
         >
           {review.initials}
