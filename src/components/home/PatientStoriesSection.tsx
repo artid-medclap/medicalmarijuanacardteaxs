@@ -15,14 +15,14 @@ type Review = {
 
 const reviews: Review[] = [
   {
-    name: "tay dunahoo",
-    initials: "t",
+    name: "Smith Mack",
+    initials: "SM",
     time: "1 year ago",
     text: "Super easy, great customer service! Highly recommend.",
     avatarClass: "bg-primary",
   },
   {
-    name: "Juan R Delgado II",
+    name: "John Doe",
     initials: "JD",
     time: "1 year ago",
     text:
@@ -30,8 +30,8 @@ const reviews: Review[] = [
     avatarClass: "bg-primary-hover",
   },
   {
-    name: "Lauren Schenck",
-    initials: "LS",
+    name: "Emily Gessler",
+    initials: "EG",
     time: "1 year ago",
     text:
       "I've been getting my license through MMJ for a while now- it's easy, convenient, and quick! The price is.",
@@ -86,28 +86,30 @@ function RatingStars() {
 
 function ReviewCard({ review }: { review: Review }) {
   return (
-    <article className="flex h-full min-h-[16.5rem] flex-col rounded-[22px] border border-primary/15 bg-white p-6 shadow-[var(--shadow-soft)] transition-[transform,box-shadow,border-color,background] duration-500 ease-premium hover:-translate-y-1 hover:border-primary/35 hover:bg-[linear-gradient(165deg,#fffdfb_0%,#eaf6f5_55%,#f3e4de_100%)] hover:shadow-[var(--shadow-card-hover)]">
+    <article className="flex h-full min-h-[15.5rem] flex-col rounded-[22px] border border-primary/15 bg-white p-5 shadow-[var(--shadow-soft)] transition-[transform,box-shadow,border-color,background] duration-500 ease-premium hover:-translate-y-1 hover:border-primary/35 hover:bg-[linear-gradient(165deg,#fffdfb_0%,#eaf6f5_55%,#f3e4de_100%)] hover:shadow-[var(--shadow-card-hover)]">
       <div className="flex items-start gap-3">
         <div
-          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-body font-semibold text-white ${review.avatarClass}`}
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white ${review.avatarClass}`}
           aria-hidden
         >
           {review.initials}
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="truncate text-body font-semibold text-foreground">
+          <h4 className="truncate text-md font-semibold text-foreground">
             {review.name}
-          </h3>
-          <p className="mt-0.5 text-sm text-muted">{review.time}</p>
+          </h4>
+          <p className="mt-0.5 text-xs text-muted">{review.time}</p>
         </div>
-        <GoogleMark />
+        <div className=" flex justify-flex-shrink-0 mt-3 items-center gap-2 rounded-full bg-primary/10 px-2 py-1 text-xs font-semibold text-primary text-center">
+  <GoogleMark />
+        </div>
       </div>
 
       <div className="mt-4">
         <RatingStars />
       </div>
 
-      <p className="mt-4 flex-1 text-body leading-relaxed text-muted">
+      <p className="mt-6 flex-1 text-xs leading-relaxed text-muted">
         {review.text}
       </p>
     </article>

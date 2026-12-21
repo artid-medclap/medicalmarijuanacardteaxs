@@ -64,7 +64,7 @@ function CurtStepCard({
         className="flex w-full justify-center"
         startHidden
       >
-        <div className="relative mx-auto w-full max-w-[230px]">
+        <div className="relative mx-auto w-full max-w-[300px]">
           <span
             className={cn(
               "pointer-events-none absolute inset-5 -z-10 rounded-full bg-primary/20 blur-2xl transition-all duration-500 ease-premium",
@@ -85,9 +85,7 @@ function CurtStepCard({
           />
           <article
             className={cn(
-              "group relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-full border border-border/80 bg-card px-9 py-8 text-center shadow-[0_22px_55px_-28px_rgb(26_31_36/38%),0_10px_26px_-18px_rgb(0_107_114/30%)] transition-[transform,border-color,box-shadow] duration-500 ease-premium will-change-transform motion-reduce:transition-none",
-              hovering &&
-                "border-primary/35 shadow-[0_34px_72px_-30px_rgb(0_107_114/44%),0_16px_36px_-22px_rgb(26_31_36/32%)]"
+              "group relative flex aspect-square w-full flex-col items-center justify-center text-center transition-transform duration-500 ease-premium will-change-transform motion-reduce:transition-none"
             )}
             onPointerEnter={() => setHovering(true)}
             onPointerMove={handlePointerMove}
@@ -101,15 +99,21 @@ function CurtStepCard({
             }}
           >
             <div
-              className="pointer-events-none absolute -right-12 -top-12 h-12 w-12 rounded-full bg-primary/8 blur-2xl"
+              className={cn(
+                "pointer-events-none absolute inset-[8%] rotate-45 rounded-[34px] border border-border/80 bg-card shadow-[0_22px_55px_-28px_rgb(26_31_36/38%),0_10px_26px_-18px_rgb(0_107_114/30%)] transition-[border-color,box-shadow,transform] duration-500 ease-premium",
+                hovering &&
+                  "scale-[1.03] border-primary/35 shadow-[0_34px_72px_-30px_rgb(0_107_114/44%),0_16px_36px_-22px_rgb(26_31_36/32%)]"
+              )}
               aria-hidden
-            />
+            >
+              <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-primary/8 blur-2xl" />
+            </div>
             <div
-              className="relative z-[3] mx-auto flex w-[72%] flex-col items-center"
+              className="relative z-[3] mx-auto flex w-[60%] flex-col items-center"
               style={{ transform: "translateZ(16px)" }}
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white shadow-[0_12px_30px_-10px_rgb(0_107_114/45%)] transition-[transform,background-color] duration-500 ease-premium group-hover:scale-105 group-hover:bg-accent">
-                <Icon className="h-6 w-6" aria-hidden />
+              <div className="flex h-12 w-12 items-center justify-center rounded-[14px] border border-primary/10 bg-primary/10 text-primary shadow-[0_12px_30px_-12px_rgb(0_107_114/35%)] transition-[transform,background-color] duration-500 ease-premium group-hover:scale-105 group-hover:bg-primary/15">
+                <Icon className="h-7 w-7" aria-hidden />
               </div>
               <h4 className="mt-1 text-[16px] font-semibold leading-tight text-primary sm:text-[16px]">
                 {step.title}
