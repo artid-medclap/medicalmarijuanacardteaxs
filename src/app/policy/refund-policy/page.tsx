@@ -25,6 +25,7 @@ export default function RefundPolicyPage() {
     <PolicyLayout
       title="Refund Policy"
       description="Medical Marijuana Doctor Texas offers a 100% money-back guarantee on medical marijuana evaluation fees, subject to the conditions outlined in this policy."
+      subdescription="This policy applies to evaluation services provided through our website. Please review the terms below before scheduling your consultation."
       breadcrumbLabel="Policies"
       breadcrumbHref="/policies"
     >
