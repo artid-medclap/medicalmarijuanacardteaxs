@@ -15,7 +15,7 @@ export function Navigation({ scrolled = true }: NavigationProps) {
             <Link
               href={item.href}
               className={cn(
-                "group relative inline-flex items-center whitespace-nowrap rounded-md px-4 py-1 text-[17px] gap-5 font-semibold  transition-colors duration-300 ease-premium 2xl:px-2.5 2xl:text-body",
+                "group relative inline-flex items-center whitespace-nowrap rounded-md px-4 py-1 text-[15px] gap-5 font-semibold  transition-colors duration-300 ease-premium 2xl:px-2.5 2xl:text-body",
                 scrolled
                   ? "text-foreground hover:text-primary"
                   : "text-foreground/90 hover:text-primary"
