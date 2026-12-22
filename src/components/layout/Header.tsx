@@ -28,8 +28,8 @@ export function Header() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-premium",
         scrolled
-          ? "border-b border-border/60 bg-header/95 shadow-[var(--shadow-header)] backdrop-blur-md"
-          : "border-b border-border/40 bg-header"
+          ? "border-b border-border/60 bg-header shadow-[var(--shadow-header)] backdrop-blur-md"
+          : "border-b border-border/40 bg-white shadow-[var(--shadow-header)] backdrop-blur-md"
       )}
     >
       <Container className="max-w-[1400px]">
@@ -40,7 +40,7 @@ export function Header() {
           )}
         >
           <Link
-            href="#home"
+            href="/"
             className="flex h-12 w-[200px] shrink-0 items-center sm:h-[3.25rem] sm:w-[230px] lg:w-[260px] xl:w-[280px]"
             aria-label={`${siteConfig.name} home`}
           >
