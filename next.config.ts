@@ -9,6 +9,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+      source:"/website-disclaimer",
+      destination:"/policy/disclaimer",
+      statusCode:301
+      }
+    ]
+  },
   experimental: {
     agentFeedback: true,
   },
