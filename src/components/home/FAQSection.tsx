@@ -72,15 +72,15 @@ export function FAQSection() {
                         "border-primary/25 shadow-[var(--shadow-card)]"
                     )}
                   >
-                    <span
+                    {/* <span
                       className={cn(
                         "absolute inset-y-0 left-0 w-[6px] transition-colors duration-300",
                         isOpen
-                          ? "bg-gradient-to-b from-accent via-accent-warm to-primary"
+                          ? "bg-white"
                           : "bg-primary/20"
                       )}
                       aria-hidden="true"
-                    />
+                    /> */}
                     <h3>
                       <button
                         id={buttonId}
