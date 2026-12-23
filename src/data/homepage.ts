@@ -41,16 +41,16 @@ export const siteConfig = {
 
 export const navigation: NavItem[] = [
   // { label: "Home", href: "#home" },
-  { label: "Process", href: "#process" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Benefits", href: "#benefits" },
+  { label: "Process", href: "/#process" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "Benefits", href: "/#benefits" },
   // {
   //   label: "Qualifying Conditions",
   //   shortLabel: "Conditions",
   //   href: "#conditions",
   // // },
-  { label: "FAQ", href: "#faq" },
-  // { label: "Contact", href: "#contact" },
+  { label: "FAQ", href: "/#faq" },
+  // { label: "Contact", href: "/#contact" },
 ];
 
 export type TrustBadge = { title: string; icon: LucideIcon };
