@@ -1,14 +1,14 @@
 export const footerQuickLinks = [
-  { label: "Process", href: "#process" },
-  { label: "Price", href: "#pricing" },
-  { label: "Benefits", href: "#benefits" },
-  { label: "FAQ's", href: "#faq" },
-  { label: "Qualify Conditions", href: "#conditions" },
+  { label: "Process", href: "/#process" },
+  { label: "Price", href: "/#pricing" },
+  { label: "Benefits", href: "/#benefits" },
+  { label: "FAQ's", href: "/#faq" },
+  { label: "Qualify Conditions", href: "/#conditions" },
 ] as const;
 
 export const footerLegalLinks = [
   { label: "Terms of Use", href: "/policy/term-and-condition" },
-  { label: "Privacy Policy", href: "#" },
+  { label: "Privacy Policy", href: "/" },
   { label: "Refund Policy", href: "/policy/refund-policy" },
   { label: "Disclaimer", href: "/policy/disclaimer" },
 ] as const;

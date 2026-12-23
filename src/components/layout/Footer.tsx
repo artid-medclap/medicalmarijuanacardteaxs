@@ -43,7 +43,7 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="space-y-6 lg:col-span-4">
             <Link
-              href="#home"
+              href="/"
               className="inline-block w-[min(100%,280px)]"
               aria-label={`${siteConfig.name} home`}
             >
