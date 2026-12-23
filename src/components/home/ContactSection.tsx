@@ -9,7 +9,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { siteConfig } from "@/data/homepage";
 import { isValidEmail } from "@/lib/utils";
 import { Loader2, Mail, MapPin, Phone } from "lucide-react";
-import React, { FormEvent, useState } from "react";
+import React, {  useState } from "react";
 
 export function ContactSection() {
   const [errors, setErrors] = useState<{

@@ -21,7 +21,7 @@ export function FAQSection() {
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/25 to-transparent"
         aria-hidden
       />
-      <Container className="relative">
+      <Container className="relative mt-3 ">
         <ScrollReveal>
           <h2 className="mx-auto mt-3 max-w-3xl text-center text-h2 font-bold tracking-tight text-foreground">
             Frequently Asked Questions
@@ -72,6 +72,15 @@ export function FAQSection() {
                         "border-primary/25 shadow-[var(--shadow-card)]"
                     )}
                   >
+                    <span
+                      className={cn(
+                        "absolute inset-y-0 left-0 w-[6px] transition-colors duration-300",
+                        isOpen
+                          ? "bg-gradient-to-b from-accent via-accent-warm to-primary"
+                          : "bg-primary/20"
+                      )}
+                      aria-hidden="true"
+                    />
                     <h3>
                       <button
                         id={buttonId}

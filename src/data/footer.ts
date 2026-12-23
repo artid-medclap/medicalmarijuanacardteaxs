@@ -8,7 +8,7 @@ export const footerQuickLinks = [
 
 export const footerLegalLinks = [
   { label: "Terms of Use", href: "/policy/term-and-condition" },
-  { label: "Privacy Policy", href: "/" },
+  { label: "Privacy Policy", href: "/policies" },
   { label: "Refund Policy", href: "/policy/refund-policy" },
   { label: "Disclaimer", href: "/policy/disclaimer" },
 ] as const;
