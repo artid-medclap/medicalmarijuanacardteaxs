@@ -181,8 +181,7 @@ export default function FAQPage() {
                   Call Us
                 </Link>
                 <a
-                  href="https://medicalmarijuanadoctortexas.com/#form"
-                  target="_blank"
+                  href="/#apply"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[52px] items-center justify-center rounded-[var(--radius-button)] border-2 border-white/90 px-8 py-3.5 text-body font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-primary"
                 >
